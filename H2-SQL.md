@@ -244,3 +244,61 @@ Console.WriteLine($"{rowsAffected} row(s) deleted.");
 
 }
 ```
+
+# Day 2
+
+* **opfølgelse på Objekt orinteret programmerings dokumentet og Ado.NET**
+* **Lærer om Stored Procedures og hvad er 5 fordele ved Stored Procedures**
+* **Lave Stored Procedures i Ado.NET:**
+
+Stored Procedure for Insert:
+```SQL
+CREATE PROCEDURE InsertPerson
+    @FirstName NVARCHAR(50),
+    @LastName NVARCHAR(50)
+AS
+BEGIN
+    INSERT INTO Person (FirstName, LastName)
+    VALUES (@FirstName, @LastName);
+END
+```
+
+Stored Procedure for Select (Read):
+```SQL
+CREATE PROCEDURE SelectAllPersons
+AS
+BEGIN
+    SELECT * FROM Person;
+END
+```
+
+Stored Procedure for Update:
+```SQL
+CREATE PROCEDURE UpdatePerson
+    @NewFirstName NVARCHAR(50),
+    @LastName NVARCHAR(50)
+AS
+BEGIN
+    UPDATE Person
+    SET FirstName = @NewFirstName
+    WHERE LastName = @LastName;
+END
+```
+
+Stored Procedure for Delete:
+```SQL
+CREATE PROCEDURE DeletePerson
+    @LastName NVARCHAR(50)
+AS
+BEGIN
+    DELETE FROM Person
+    WHERE LastName = @LastName;
+END
+``` 
+
+Her kalder man Stored Procedures i koden:
+
+![image](https://github.com/Darhaq/H2/assets/116630093/91ed650f-cd7a-4050-a64e-8eacb4d954a5)
+
+* **Brug af Stored Procedure over Triggers**
+* **Video der forklarer delegates, Events og LAMBDA**
