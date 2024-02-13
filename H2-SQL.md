@@ -301,4 +301,4 @@ Her kalder man Stored Procedures i koden:
 ![image](https://github.com/Darhaq/H2/assets/116630093/91ed650f-cd7a-4050-a64e-8eacb4d954a5)
 
 * **Brug af Stored Procedure over Triggers**
-* **Video der forklarer delegates, Events og LAMBDA**
+* **Video der forklarer delegates, Events og LAMBDA. (Events og LAMBDA spørger han ikke indtil så det valgfrit om vi vil lære om dem i dette forløb)**
