@@ -27,7 +27,7 @@ Det er et krav, at der er udtænkt og brugt en database til løsning af opgaven.
 
 * **Installering af SQL server og opdatering til den nyeste version af Visual Studio**
 
-* **Ado.NET:**
+* **Valg imellem at læse PDF omkring objektorienteret programmering eller arbejde med følgende Ado.NET:**
 
 ```SQL
 create database adonet_crud
