@@ -1,3 +1,5 @@
+# Day 1
+
 * **Vækkede vores hukommelse omkring forskellige OOP begreber/termer vi har lært fra gf2, H1 og P1** 
 * **Introduktion til vores 4-ugers projekt - Dating appen og hvad kravene var for den**
 
