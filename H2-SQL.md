@@ -302,3 +302,12 @@ Her kalder man Stored Procedures i koden:
 
 * **Brug af Stored Procedure over Triggers**
 * **Video der forklarer delegates, Events og LAMBDA. (Events og LAMBDA spørger han ikke indtil så det valgfrit om vi vil lære om dem i dette forløb)**
+
+
+#Day 3
+
+* **Brush-up på det fundamentale: Objects, properties, constructors, static, incrementer operator, for structure etc.**
+
+* **Brush-up på: Methods Overloading/Overriding.**
+
+* **Opgave: BananasApplesOranges:**
