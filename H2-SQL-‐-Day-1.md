@@ -1,0 +1,244 @@
+* **Vækkede vores hukommelse omkring forskellige OOP begreber/termer vi har lært fra gf2, H1 og P1** 
+* **Introduktion til vores 4-ugers projekt - Dating appen og hvad kravene var for den**
+
+Der skal udarbejdes en Dating-applikation, som skal kunne følgende:
+
+1. oprette/slette en account/konto. (krav: brug stored procedure).
+
+2. logge ind og logge ud. (Krav: sql injection må ikke kunne ske).
+
+3. oprette/slette profil: beskrive dig selv: alder, højde, vægt og køn (sletning: bare et felt det sættes til 1).
+
+4. foretage søgninger ved hjælp af fx bokse/radio buttons etc.
+
+5. Se resultat af søgninger.
+
+6. kunne ’like’ en person, skrive til en person, samt se hvem, der har ’liked’ en selv. Bemærk: du kan kun skrive til en person hvis I har ’liked’ hinanden, - altså der skal være et match før du kan skrive til en anden person. Det er helt fint hvis korrespondancen foregår asynkront, dvs. skriv (indsætte række på tabel) læs (læs række på tabel).
+
+7. Der skal være en Event på enten: ved like, ved match eller ved besked.
+
+Krav til opgaven
+
+Det er ikke et krav at I opfylder alle punkter for at få 12. (Men det hjælper J )…
+
+Det er et krav at I arbejder med den objektorienterede tankegang, samt at I så vidt muligt kan tænke nogle af fagets målpinde ind i Jeres løsninger. Kan I ikke finde ideer til implementering af nogle af målpindene må I forberede Jer på, at I vil blive spurgt ind til målpindene alligevel…
+
+Det er et krav, at der er udtænkt og brugt en database til løsning af opgaven.
+
+* **Installering af SQL server og opdatering til den nyeste version af Visual Studio**
+
+* **Ado.NET:**
+
+```SQL
+create database adonet_crud
+
+go
+
+use adonet_crud
+
+go
+
+create table Person
+
+(
+
+PersonId int primary key identity(1,1),
+
+FirstName nvarchar(50) not null,
+
+LastName nvarchar(50) not null
+
+)
+```
+
+Create (Insert):
+```csharp
+using System;
+
+using System.Data.SqlClient;
+
+class Program
+
+{
+
+static void Main()
+
+{
+
+string connectionString = "Your_Connection_String_Here";
+
+using (SqlConnection connection = new SqlConnection(connectionString))
+
+{
+
+connection.Open();
+
+// Create (Insert) operation
+
+string insertQuery = "INSERT INTO Person (FirstName, LastName) VALUES (@FirstName, @LastName)";
+
+using (SqlCommand command = new SqlCommand(insertQuery, connection))
+
+{
+
+command.Parameters.AddWithValue("@FirstName", "John");
+
+command.Parameters.AddWithValue("@LastName", "Doe");
+
+int rowsAffected = command.ExecuteNonQuery();
+
+Console.WriteLine($"{rowsAffected} row(s) inserted.");
+
+}
+
+}
+
+}
+
+}
+```
+
+Read (Select):
+```csharp
+using System;
+
+using System.Data.SqlClient;
+
+class Program
+
+{
+
+static void Main()
+
+{
+
+string connectionString = "Your_Connection_String_Here";
+
+using (SqlConnection connection = new SqlConnection(connectionString))
+
+{
+
+connection.Open();
+
+// Read (Select) operation
+
+string selectQuery = "SELECT * FROM Person";
+
+using (SqlCommand command = new SqlCommand(selectQuery, connection))
+
+{
+
+using (SqlDataReader reader = command.ExecuteReader())
+
+{
+
+while (reader.Read())
+
+{
+
+Console.WriteLine($"ID: {reader["ID"]}, FirstName: {reader["FirstName"]}, LastName: {reader["LastName"]}");
+
+}
+
+}
+
+}
+
+}
+
+}
+
+}
+```
+
+Update:
+```csharp
+using System;
+
+using System.Data.SqlClient;
+
+class Program
+
+{
+
+static void Main()
+
+{
+
+string connectionString = "Your_Connection_String_Here";
+
+using (SqlConnection connection = new SqlConnection(connectionString))
+
+{
+
+connection.Open();
+
+// Update operation
+
+string updateQuery = "UPDATE Person SET FirstName = @NewFirstName WHERE LastName = @LastName";
+
+using (SqlCommand command = new SqlCommand(updateQuery, connection))
+
+{
+
+command.Parameters.AddWithValue("@NewFirstName", "UpdatedJohn");
+
+command.Parameters.AddWithValue("@LastName", "Doe");
+
+int rowsAffected = command.ExecuteNonQuery();
+
+Console.WriteLine($"{rowsAffected} row(s) updated.");
+
+}
+
+}
+
+}
+
+}
+```
+
+Delete:
+```csharp
+using System;
+
+using System.Data.SqlClient;
+
+class Program
+
+{
+
+static void Main()
+
+{
+
+string connectionString = "Your_Connection_String_Here";
+
+using (SqlConnection connection = new SqlConnection(connectionString))
+
+{
+
+connection.Open();
+
+// Delete operation
+
+string deleteQuery = "DELETE FROM Person WHERE LastName = @LastName";
+
+using (SqlCommand command = new SqlCommand(deleteQuery, connection))
+
+{
+
+command.Parameters.AddWithValue("@LastName", "Doe");
+
+int rowsAffected = command.ExecuteNonQuery();
+
+Console.WriteLine($"{rowsAffected} row(s) deleted.");
+
+}
+
+}
+
+}
+
+}
+```
