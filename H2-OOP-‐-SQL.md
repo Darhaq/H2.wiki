@@ -558,3 +558,182 @@ ADD CONSTRAINT UQ_PersonLanguages_LanguageID UNIQUE (LanguageID, PersonID);
 
 * **Sikre at alle har en database oppe at kører og lave nogle stored procedures der kan udføre lidt CRUD på databasen. (nåede jeg ikke)**
 * **Dag 4 blev gentaget kort** 
+
+# Dag 7
+
+* **Løs snak om hele forløbet og dating appen**
+* **Derefter undervisning i Delegates, Anonyme metoder og Lambdas:**
+Delegate example:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleAppDelegateLambdaEvents
+{
+    internal class DelegateExampleOne
+    {
+        delegate void MyDelegate(string s);
+        public static void Run()
+        {
+            MyDelegate mydel = TestFunction;  // This way of adding a method to a delegate actually calls "new Mydelegate(TestFunction)" behind the scenes.
+            // So, we call/execute the mydel Delegate, but actually we are running the method(s) that the delegate points to.
+            mydel("Hej klasse!");
+
+            // Does not work!!!
+            //mydel += TestFunction2;
+        }
+
+        // This method satisfies the requirements of the delegate
+        public static void TestFunction(string text) 
+        {
+            Console.WriteLine(text);
+        }
+
+        // This method does not qualify to be used be the delegate since it has a return type of int. The Delegate has a return type of void.
+        public static int TestFunction2(string text)
+        {
+            Console.WriteLine(text);
+            return 9;
+        }
+    }
+}
+```
+
+Anonyme metoder:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleAppDelegateLambdaEvents
+{
+    internal class AnonymousMethods_NoNameFunctions_ExampleOne
+    {
+        delegate void CountIt();
+        public static void Run()
+        {
+            // Using a Named Method
+            CountIt testDel = TestFunction;
+            // Using an Anonymous Method. You have to use the keyword DELEGATE.
+            testDel += delegate
+            {
+                for (int i = 0; i < 5; i++)
+                {
+                    Console.WriteLine(i);
+                }
+            };
+            // Call the delegate.
+            testDel();
+        }
+
+
+        static void TestFunction()
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                Console.WriteLine(i);
+            }
+        }
+    }
+}
+```
+
+Lambdas:
+
+LambdaExpression.cs:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleAppDelegateLambdaEvents
+{
+    internal class LambdaExpression
+    {
+        // It's really called an Expression Lambda :) - ie. it has no body {}
+
+        delegate int CountItDude(int x);
+        public static void Run()
+        {
+            // Different ways to define this Lambda Anonymous Method
+
+            CountItDude myDel = (x) => x + 5; //This one will look at the Delegate and see that it requires an int for its parameter list. It will also see the return type - and return it.
+            myDel += x => x + 5;                // Same as above just without the parenthesis.
+            myDel += (int x) => x + 5;          // Same here, just fully described with the type of the parameter
+            myDel += (int x) =>                 // This one we just turned into a Statement Lambda -> the next topic. And so it can no longer infer that it should return a value. So we do it ...
+            {
+                return x + 5;
+            };
+
+            // It will run all 4 lambdas, but only return the return-value of the last Lambda hooked up inside the Delegate.
+            int result = myDel(10);
+
+            // Result should be 15
+            Console.WriteLine(result);
+        }
+
+        // This it how a Named Method implementation would look like.
+        public static int CounterDudeFunction(int x)
+        {
+            return x + 5;
+        }
+    }
+}
+```
+
+LambdaStatement:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleAppDelegateLambdaEvents
+{
+    internal class LambdaStatement
+    {
+        // It's really called a Statement Lambda :) - ie. it has a body {} because it can hold more than one statement.
+
+        delegate int CountItDude(int x);
+        delegate void DontCount();
+        public static void Run()
+        {
+            DontCount otherDel = () =>
+            {
+                Console.WriteLine("Hi - i am using the DontCount delegate");
+            };
+
+            otherDel();
+
+            CountItDude myDel = (int x) =>                 // It cannot infer that it should return a value. You can remove the "int" type. It can infer the type via the Delegate.
+            {
+                return x + 5;                               // We have to put in the return keyword if the Delegate requires it.
+            };
+
+            int result = myDel(10);
+
+            // Result should be 15
+            Console.WriteLine(result);
+        }
+
+        // This is what it would look like if you would go an implement the CountIdDude Delegate as a Named Method.
+        public static int Lookalike(int x)
+        {
+            return (x + 5);
+        }
+    }
+}
+```
+
