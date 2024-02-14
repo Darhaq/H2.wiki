@@ -563,7 +563,7 @@ ADD CONSTRAINT UQ_PersonLanguages_LanguageID UNIQUE (LanguageID, PersonID);
 
 * **Løs snak om hele forløbet og dating appen**
 * **Derefter undervisning i Delegates, Anonyme metoder og Lambdas:**
-Delegate example:
+**Delegate example:**
 
 ```csharp
 using System;
@@ -603,7 +603,7 @@ namespace ConsoleAppDelegateLambdaEvents
 }
 ```
 
-Anonyme metoder:
+**Anonyme metoder:**
 
 ```csharp
 using System;
@@ -645,7 +645,7 @@ namespace ConsoleAppDelegateLambdaEvents
 }
 ```
 
-Lambdas:
+**Lambdas:**
 
 LambdaExpression.cs:
 
@@ -691,7 +691,7 @@ namespace ConsoleAppDelegateLambdaEvents
 }
 ```
 
-LambdaStatement:
+LambdaStatement.cs:
 
 ```csharp
 using System;
@@ -736,4 +736,416 @@ namespace ConsoleAppDelegateLambdaEvents
     }
 }
 ```
+
+* **Events, interface- igen, method overriding**
+
+**Interfaces:**
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+// INTERFACES AND ABSTRACT CLASSES: https://www.youtube.com/watch?v=IQpss9YAc4g
+// Af og til har du brug for at gruppere dine objekter baseret på HVAD DE KAN
+// og IKKE PÅ HVEM DE NEDARVER FRA! ... INTERFACES lader dig arbejde med
+// alle slags objekter, SOM KAN UDFØRE ARBEJDET - DVS. OBJEKTER SOM HAR IMPLEMENTERET den
+// ønskede funktionalitet (et bestemt Interface!!). Med andre ord kan man via Interfaces
+// gruppere objekter, som har vidt forskellige arvehierarkier - efter noget de kan...
+//En klasse, der "nedarver" fra et
+// Interface, indgår en kontrakt, der kræver, at klassen implementerer alt fra det pågældende Interface...
+// INTERFACES bruges til at bygge 'loosely-coupled applications'.
+
+namespace Interfaces_Sword_And_Axe
+{
+    class Program
+    {
+        // Interfaces bruger ikke access mofifyers, som fx; public, private osv.
+
+        interface IITem
+        {
+            // Interfaces tillader ikke fields. Fields skal erstattes af Properties...
+            string name { get; set; }
+            int goldValue { get; set; }
+            // Metoder; der angives kun metodernes signatur...
+            void Equip();
+            void Sell();
+        }
+
+        interface IDamagable
+        {
+            int durability { get; set; }
+            void TakeDamage(int _amount);
+        }
+
+        // Bemærk: kun sværdet implementerer dette Interface...
+        interface IPartofQuest
+        {
+            void TurnIn(); // kun en enkelt metode i dette interface
+        }
+
+        // Implementer et Interface (ligesom almindelig klassenedarvning)...
+        // Interfaces giver mulighed for en form for multiple nedarvning, hvilket ikke
+        // er muligt med klassenedarvning.- Der kan kun nedarves fra en base class.
+
+        class Sword : IITem, IDamagable, IPartofQuest
+        {
+            public string name { get; set; }
+            public int goldValue { get; set; }
+            public int durability { get; set; }
+            public void Equip()
+            {
+                Console.WriteLine(name + " equipped");
+            }
+
+            public void Sell()
+            {
+                Console.WriteLine(name + " sold for " + goldValue + " imaginary dollars");
+            }
+
+            public void TakeDamage(int _dmg)
+            {
+                durability -= _dmg;
+                Console.WriteLine(name + " damaged by " + _dmg + ". It now has a durability of " + durability);
+            }
+
+            public void TurnIn()
+            {
+                Console.WriteLine(name + " turned in.");
+            }
+
+            // Vi laver lige en Constructor
+            public Sword(string _name)
+
+            {
+                name = _name;
+                goldValue = 100; // vi sætter også en startværdi her - til 100 imaginære USD
+                durability = 30; // og her til 30.
+            }
+
+        }
+
+        // jeg kopierede lige sværdet for hurtigt at lave en økse (axe). Ændrede så et par småting
+
+        class Axe : IITem, IDamagable
+        {
+            public string name { get; set; }
+            public int goldValue { get; set; }
+            public int durability { get; set; }
+            public void Equip()
+            {
+                Console.WriteLine(name + " equipped");
+            }
+            public void Sell()
+            {
+                Console.WriteLine(name + " sold for " + goldValue + " imaginary dollars");
+            }
+
+            public void TakeDamage(int _dmg)
+            {
+                durability -= _dmg;
+                Console.WriteLine(name + " damaged by " + _dmg + ". It now has a durability of " + durability);
+            }
+            // Vi laver lige en Constructor
+            public Axe(string _name)
+            {
+                name = _name;
+                goldValue = 70; // vi sætter også en startværdi her - til 70 imaginære USD
+                durability = 50; // og her til 50.
+            }
+        }
+
+        static void Main(string[] args)
+
+        {
+            // Instantier et objekt af typen Sword
+            Sword sword = new Sword("Sword of Destiny");
+            sword.Equip();
+            sword.TakeDamage(20);
+            sword.Sell();
+            Console.WriteLine(); // bare lige for at opdele udskrift med en linie
+            // Nyt objekt
+            Axe axe = new Axe("Fury Axe");
+            axe.Equip();
+            axe.TakeDamage(10);
+            axe.Sell();
+            Console.WriteLine(); // Mer mellemrum
+
+            // Create an inventory
+            IITem[] inventory = new IITem[2]; // Array af IItems. Størrelse på 2
+            inventory[0] = sword;
+            inventory[1] = axe;
+            // Loop igennem og turnIn alle quest items
+            for (int i = 0; i < inventory.Length; i++)
+            {
+                // kun hvis ITem er objekt, der implementerer IPartOFQuest Interfacet, vil det blive overført til variablen.
+                // Implementer ITem ikke IParsOfQuest Interfacet, sker der intet...
+                IPartofQuest questItem = inventory[i] as IPartofQuest; // Forsøger at ´konvertere et IITem objekt til
+                // IPartofQuest object
+
+                if (questItem != null)
+                {
+                    questItem.TurnIn();
+                }
+
+            }
+
+            Console.ReadKey();
+
+        }
+
+    }
+}
+```
+
+**Events:**
+
+Program.cs:
+
+```csharp
+namespace consoleEventsByMosh
+{
+    class Program
+    {
+        // Events and Delegates in C#
+        // Link to video: https://www.youtube.com/watch?v=jQgwEsJISy0&t=434s
+        // At video time apprx: 23/32.03 this example is improved... You can take a look in the video if you want!
+
+        static void Main(string[] args)
+        {
+
+            var video = new Video() { Title = "Video 1" };
+            var videoEncoder = new VideoEncoder();  // publisher
+            var mailService = new MailService();    // Subscriber
+            var messageService = new MessageService();  // one one subscriber
+
+            // Notice when subscribing we are not making a call to OnVideoEncoded there fore we do not use any parenthesis here...
+            videoEncoder.VideoEncoded += mailService.OnVideoEncoded;  // Subscribe by giving the name of the method handler in the subscriber
+                                                                      // to the event in the publisher
+            videoEncoder.VideoEncoded += messageService.OnVideoEncoded;
+
+
+            videoEncoder.Encode(video); // Make sure that the event is eventually fired (by doing an encoding of a video :) )
+
+            Console.ReadLine();
+        }
+    }
+
+}
+```
+
+MailService.cs:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace consoleEventsByMosh
+{
+    internal class MailService
+    {
+        // Create an event handler method that conforms to the delegate signature.
+        // (with events the signature is both the number and types of the arguments.... 
+        // AND the return type (which (the return type) is not part of the signature when talking about Method Overloading
+
+        public void OnVideoEncoded(object source, EventArgs e)
+        {
+            // We just simulate a mail being sent by using the console.writeline method
+            Console.WriteLine("MailService: Sending an email...");
+        }
+
+    }
+}
+```
+
+MessageService.cs:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace consoleEventsByMosh
+{
+    internal class MessageService
+    {
+        public void OnVideoEncoded(object source, EventArgs args)
+        {
+            // Simulation a message being sent
+            Console.WriteLine("MessageService: Sending a text message...");
+        }
+
+    }
+}
+```
+
+Video.cs:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace consoleEventsByMosh
+{
+    internal class Video
+    {
+        public string Title { get; set; }
+    }
+}
+```
+
+VideoEncoder.cs:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace consoleEventsByMosh
+{
+    internal class VideoEncoder
+    {
+        // In order for this class to fire an Event when the video is encoded, we need
+        // to follow 3 steps:
+        // 1- Define a delegate, ie. the contract between the Publisher and the Subscriber (between the sender and the receiver)
+        // 2- Define an event based ont that delegate
+        // 3- Raise (or publish) the event. We need at method that is responsible for this Raising...
+
+        // Ad 1)
+        public delegate void VideoEncodedEventHandler(object source, EventArgs args);
+        // Ad 2)
+        public event VideoEncodedEventHandler VideoEncoded;
+
+
+        public void Encode(Video video)
+        {
+            Console.WriteLine("Encoding Video...");
+            Thread.Sleep(3000);
+            // Ad 3,5 :) Call the method and notify the subscribers
+            OnVideoEncoded();
+        }
+
+        // Ad 3)
+        // In .Net there is a convention that the Event Publisher Method should be protected and virtual and void
+        // THe name should start with 'On' and the rest of the name should refer to the Event name...
+        protected virtual void OnVideoEncoded()
+        {
+            // First we check if there are any subscribers, then we call Events subscribers... if any
+            // the EventArgs.Empty here just signals that we do not want to send any additional data other ther the source ('this')
+            if (VideoEncoded != null)
+                VideoEncoded(this, EventArgs.Empty);
+        }
+
+    }
+}
+```
+
+**Method Overriding:**
+
+Program.cs:
+
+```csharp
+using Overriding2;
+using System;
+
+namespace consOverride
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            // Testing the Member Overriding:
+            // ******************************
+
+            // Example 1
+            // SubClass obj1 = new SubClass();
+            // obj1.doSomething();                 // result will be message from both parent and sub class....
+
+            // Example 2
+            // Surprisingly enough the method of the sub class will be called!
+            // Why? the C# Compiler will look for and use the "lowest decending" edition of the method...
+            // BaseClass obj1 = new SubClass();
+            // obj1.doSomething();
+
+            // Example 3 - Using the BaseCLass only!
+            // BaseClass obj1 = new BaseClass();
+            // obj1.doSomething();
+
+
+            Console.ReadLine();
+        }
+
+        // Member Overriding - Overriding Methods:
+        // ***************************************
+        // VIRTUAL: tells the compiler that this method can be overridden by derived classes...
+        // fx.: public virtual int myFunction() { ... }     is declared in the Base Class (parent class)
+        //
+        // OVERRIDE: tells the compiler that this method is overriding the same named method in the Base Class...
+        // fx.: public override int myFunction() { ... }    is declared in the derived class (sub class)
+        //
+        // BASE: in the subclass, calls the base class' method ( in the Parent Class ).
+        // fx.: base.myFunction()
+        // Examples are written in Class files of their own...(Look in your Solution Explorer Window for those...)
+
+    }
+}
+```
+
+BaseClass.cs:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Overriding2
+{
+    public class BaseClass
+    {
+        public virtual void doSomething()
+        {
+            Console.WriteLine("This is the base class saying hi!");
+        }
+    }
+}
+```
+
+SubClass.cs:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Overriding2
+{
+    public class SubClass : BaseClass
+    {
+        public override void doSomething()
+        {
+            base.doSomething();
+            Console.WriteLine("This is the SubCLass saying hi!");
+        }
+    }
+}
+```
+
+* **Frivillig Hotelopgave**
 
