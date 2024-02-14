@@ -304,10 +304,143 @@ Her kalder man Stored Procedures i koden:
 * **Video der forklarer delegates, Events og LAMBDA. (Events og LAMBDA spørger han ikke indtil så det valgfrit om vi vil lære om dem i dette forløb)**
 
 
-#Day 3
+# Day 3
 
 * **Brush-up på det fundamentale: Objects, properties, constructors, static, incrementer operator, for structure etc.**
 
 * **Brush-up på: Methods Overloading/Overriding.**
 
 * **Opgave: BananasApplesOranges:**
+
+Program.cs:
+
+```csharp
+namespace ConsoleLilleTest
+{
+    public class Program
+    {
+        static void Main(string[] args)
+        {
+            // Creating an Array of type IFruit with 9 slots
+            IFruit[] Fruits = new IFruit[9];
+
+            int counter = 0;
+            double summation = 0;
+
+            Console.WriteLine("Creating 3 Oranges...");
+            Fruits[counter++] = new Orange("Orange 1",  10);
+            Fruits[counter++] = new Orange("Orange 2", 20);
+            Fruits[counter++] = new Orange("Orange 3", 30);
+
+            Console.WriteLine("Creating 3 Apples...");
+            Fruits[counter++] = new Apple("Apple 1", 1);
+            Fruits[counter++] = new Apple("Apple 2", 9);
+            Fruits[counter++] = new Apple("Apple 3", 10);
+
+            Console.WriteLine("Creating 3 Bananas...");
+            Fruits[counter++] = new Banana("Banana 1", 6);
+            Fruits[counter++] = new Banana("Banana 2", 4);
+            Fruits[counter++] = new Banana("Banana 3", 10);
+            Console.WriteLine();
+
+            for (int i = 0; i < Fruits.Length; i++)
+            {
+                Console.WriteLine($"Hi, my name is {Fruits[i].Name}. My price is {Fruits[i].Price}");
+                summation += Fruits[i].Price;
+            }
+
+            Console.WriteLine();
+            Console.WriteLine($"Overall sum is {summation}");
+            Console.ReadLine();
+        }
+    }
+}
+```
+
+Apple.cs:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleLilleTest
+{
+    public class Apple : IFruit
+    {
+        public Apple(String n, double p)
+        {
+            Name = n;
+            Price = p;
+        }
+        public string Name { get; set; }
+        public double Price { get; set; }
+
+        public void SpeakName()
+        {
+            Console.WriteLine($"My name is: {Name}");
+        }
+    }
+}
+```
+
+Banana.cs:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleLilleTest
+{
+    public class Banana : IFruit
+    {
+        public Banana(String n, double p)
+        {
+            Name = n;
+            Price = p;
+        }
+        public string Name { get; set; }
+        public double Price { get; set; }
+
+        public void SpeakName()
+        {
+            Console.WriteLine($"My name is: { Name }");
+        }
+    }
+}
+```
+
+Orange.cs:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection.Metadata;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleLilleTest
+{
+    public class Orange : IFruit
+    {
+        public Orange(String n, double p)
+        {
+            Name = n;
+            Price = p;
+        }
+        public string Name { get; set; }
+        public double Price { get; set; }
+
+        public void SpeakName()
+        {
+            Console.WriteLine($"My name is: {Name}");
+        }
+    }
+}
+```
