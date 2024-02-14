@@ -469,6 +469,7 @@ namespace ConsoleLilleTest
 # Day 4
 
 * **Afsluttende databaseteori: Indekser, Sql Injection, Views, Performance og Constraints**
+* **ER-diagram**
 * **Færdiggørelse af datingdatabasen: db-diagram, indsæt data i tabeller. Test database via CRUD Stored Procedures:**
 ```SQL
 USE master;
@@ -546,3 +547,14 @@ ALTER TABLE PersonLanguages
 ADD CONSTRAINT UQ_PersonLanguages_LanguageID UNIQUE (LanguageID, PersonID);
 ```
 * **Video om indekser og deres ydeevne**
+
+# Day 5
+
+* **Se video omkring Enumerables - Grundlaget for LINQ**
+* **Man kunne begynde på Blazor hvis man havde lyst, ellers var det bare at arbejde videre med databasen hvis man ikke havde det på plads**
+* **11 videoer omkring Blazor**
+
+# Day 6
+
+* **Sikre at alle har en database oppe at kører og lave nogle stored procedures der kan udføre lidt CRUD på databasen. (nåede jeg ikke)**
+* **Dag 4 blev gentaget kort** 
