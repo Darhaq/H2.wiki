@@ -737,6 +737,8 @@ namespace ConsoleAppDelegateLambdaEvents
 }
 ```
 
+# Day 8
+
 * **Events, interface- igen, method overriding**
 
 **Interfaces:**
@@ -1149,3 +1151,13 @@ namespace Overriding2
 
 * **Frivillig Hotelopgave**
 
+# Day 9
+
+* **UML klassediagram**
+* **UML Use Case diagram**
+* **Domænemodel**
+
+# Day 10
+
+* **Sikre at alle har en Dating Database, som kan tages i brug når vi starter med Blazor.**
+* **Når vi mødes igen skal vi bruge Blazor på .Net8. .Net8 har stor indvirkning på Blazor Server og Blazor WebAssembly**
