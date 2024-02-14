@@ -468,3 +468,81 @@ namespace ConsoleLilleTest
 
 # Day 4
 
+* **Afsluttende databaseteori: Indekser, Sql Injection, Views, Performance og Constraints**
+* **Færdiggørelse af datingdatabasen: db-diagram, indsæt data i tabeller. Test database via CRUD Stored Procedures:**
+```SQL
+USE master;
+IF DB_ID('DatingApp') IS NOT NULL
+                    BEGIN
+                    ALTER DATABASE DatingApp SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+                    DROP DATABASE DatingApp;
+                    END
+
+--Opretter databasen
+CREATE DATABASE DatingApp;
+go
+use DatingApp;
+go
+
+--opretter de forskellige tabeller
+CREATE TABLE City 
+(
+    CityID INT PRIMARY KEY,
+    CityName NVARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Language (
+    LanguageID INT PRIMARY KEY,
+    LanguageName NVARCHAR(50) NOT NULL
+);
+
+
+CREATE TABLE Interests (
+    InterestID INT PRIMARY KEY,
+    InterestName NVARCHAR(50) NOT NULL
+);
+
+
+CREATE TABLE Gender (
+    GenderID INT PRIMARY KEY,
+    GenderName NVARCHAR(10) NOT NULL
+);
+
+
+CREATE TABLE Orientation (
+    OrientationID INT PRIMARY KEY,
+    OrientationName NVARCHAR(20) NOT NULL
+);
+
+
+CREATE TABLE Person (
+    PersonID INT PRIMARY KEY,
+    FirstName NVARCHAR(50) NOT NULL,
+    LastName NVARCHAR(50) NOT NULL,
+    Birthdate DATE,    CityID INT FOREIGN KEY REFERENCES City(CityID),
+    GenderID INT FOREIGN KEY REFERENCES Gender(GenderID),
+    OrientationID INT FOREIGN KEY REFERENCES Orientation(OrientationID)
+);
+
+CREATE TABLE PersonLanguages (
+    PersonLanguages INT PRIMARY KEY IDENTITY(1,1),
+    PersonID INT NOT NULL,
+    LanguageID INT NOT NULL,
+    CONSTRAINT UC_PersonLanguages_PersonID_LanguageID UNIQUE(PersonID, LanguageID),
+    FOREIGN KEY (PersonID) REFERENCES Person(PersonID),
+    FOREIGN KEY (LanguageID) REFERENCES Language(LanguageID)
+);
+
+CREATE TABLE PersonInterests (
+    PersonInterestsID INT PRIMARY KEY IDENTITY(1,1),
+    PersonID INT NOT NULL,
+    InterestID INT NOT NULL,
+    CONSTRAINT UC_PersonID_InterestsID UNIQUE (PersonID, InterestID),
+    FOREIGN KEY (PersonID) REFERENCES Person(PersonID),
+    FOREIGN KEY (InterestID) REFERENCES Interests(InterestID)
+);
+
+ALTER TABLE PersonLanguages
+ADD CONSTRAINT UQ_PersonLanguages_LanguageID UNIQUE (LanguageID, PersonID);
+```
+* **Video om indekser og deres ydeevne**
