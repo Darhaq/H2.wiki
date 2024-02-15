@@ -95,24 +95,36 @@ Install-ADDSDomainController -InstallDns -Credential (Get-Credential "CORP\Admin
 <Br/>
 
 * **Oprettet 4 nye brugere**
+
 i. Hardy Hardworker 
+
 ii. Steen Smartesen 
+
 iii. Sonja Striks 
+
 iv. Stein Snyder
 
 * **Oprettet 4 OU’er i ADUC, en for hver afdeling:**
+
 i. Produktion/Hardy Hardworker 
+
 ii. Salg/ Steen Smartesen 
+
 iii. HR/Sonja Striks 
+
 iv. Direktion/Stein Snyder
 
 * **Oprettet Global Security Grupper for hver afdeling**
 * **Oprettet Domain Local Security Grupper for hver afdeling, både Modify og Read**
 * **Tilknyttet brugerne til globale grupper og gjort den globale gruppe til Member of domain local gruppe ved at følge IGDLA (Sørget for at hver bruger har Modify adgang til afdelingens folder)**
 * **På den disk jeg har lavet som RAID 5: har jeg oprettet en folder kaldet Data, og sharet folderen. Under data folderen har jeg oprettet afdelingsfoldere:** 
+
 · Produktion 
+
 · Salg 
+
 · HR 
+
 · Direktion 
 
 * **Der skal kun være adgang til disse foldere for Domain Local gruppe af samme navn**
@@ -122,7 +134,9 @@ iv. Direktion/Stein Snyder
 
 * **Oprettet en ny folder på Data share som hedder Fælles**
 * **Rettighederne til Fælles folder har jeg sat sådan at:**
+
 i. Alle brugere kan læse og skrive i alle filer 
+
 ii. Men de må kun slette de filer de selv har oprettet
 
 * **Oprettet en fil for hver bruger**
