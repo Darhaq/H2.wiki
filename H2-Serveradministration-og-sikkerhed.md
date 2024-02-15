@@ -57,3 +57,27 @@ Robocopy k: c:\ifm /copyall /s
 
 # Dag 3
 
+* **Installer en Server 2019 og lav et domain – oprettet mig selv som user på domain** 
+* **Installeret en virtuel switch som Privat** 
+* **Valgt Generation 2 virtuel maskine**
+* **Valgt 2 GB i RAM (2048 Mb)**
+* **Valgt 35 GB for Harddisk størrelse**
+<Br/>
+
+* **Installeret en Windows 10 client og meldt den ind i domain**
+<Br/>
+
+* **lavet en IP-plan for mit netværk** 
+* **dokumentation i Notepad med hostname, ip-addresse, dns osv.**
+<Br/>
+
+* **Oprettet en ny bruger på mit domain på Domain Controller 1 (GUI)** 
+* **Installeret en Server Core Domain Controller til mit domain (husket at opdatere dokumentationen)** 
+* **installeret og promotet til DC vha. PowerShell:** 
+```
+Install-WindowsFeature AD-Domain-Services (ADDS installation) 
+Install-ADDSDomainController -InstallDns -Credential (Get-Credential "CORP\Administrator") -DomainName "corp.contoso.com"(Promotion) 
+```
+* **Når den har synkroniseret med den 1. domaincontroller, lukkes 1. domain controller ned og jeg logger på med min nye bruger på min client**
+
+# Dag 4
