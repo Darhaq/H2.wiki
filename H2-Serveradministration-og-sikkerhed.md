@@ -1,6 +1,6 @@
 # Dag 1
 
-* **LAB-øvelser:**
+* ## **LAB-øvelser:**
 * **Hentede ISO-filer så jeg kunne implentere en Server 2012 på den virtuelle maskine (Hyper-V)**
 * **Installere serveren og færdiggøre indstillingerne som fremgår af installeringen såsom at opsætte sprog, vælge en drive, sætte password osv.**
 * **Logget ind som Administrator med password: Passw0rd (hvilket fremover skulle være koden til alt det jeg lavede)**
@@ -22,7 +22,6 @@
  
 # Dag 2
 
-* **LAB-øvelser:**
 * **Installere ADDS rolle i domain controller**
 * **Promote server til domain controller og konfigurationer herunder**
 * **Konfigurer en server som en global katalogserver**
@@ -82,3 +81,31 @@ Install-ADDSDomainController -InstallDns -Credential (Get-Credential "CORP\Admin
 * **Implementeret DHCP**
 
 # Dag 4
+* ## **Opgaver**
+* **Installeret 3 ekstra diske (SCSI - hver på 5 GB) i den virtuelle filserver jeg har installeret.** 
+* **Startet serveren og lavet et RAID 0, (via brug af Disk Management)** 
+* **Brudt RAID 0 og lavet et RAID 1 i stedet – tjekket forskellen i Disk Manageren** 
+* **Brudt igen RAID 1 og etableret et RAID 5** 
+* **RAID 5 drevet, drev D: Ændret i Diskmanageren så D bliver ledig til RAID5**
+<Br/>
+
+* **Oprettet en folder Home på filserveren og Sharet den (Full control til Everyone)**
+* **Lavet en template user som har et personligt drev som drev H: som peger på Home folderen**
+* **Oprettet brugerne Rip, Rap og Rup ud fra template-useren**
+<Br/>
+
+* **Oprettet 4 nye brugere**
+i. Hardy Hardworker 
+ii. Steen Smartesen 
+iii. Sonja Striks 
+iv. Stein Snyder
+
+* **Oprettet 4 OU’er i ADUC, en for hver afdeling:**
+i. Produktion/Hardy Hardworker 
+ii. Salg/ Steen Smartesen 
+iii. HR/Sonja Striks 
+iv. Direktion/Stein Snyder
+
+* **Oprettet Global Security Grupper for hver afdeling**
+* **Oprettet Domain Local Security Grupper for hver afdeling, både Modify og Read**
+* **Tilknyttet brugerne til globale grupper og gjort den globale gruppe til Member of domain local gruppe ved at følge IGDLA (Sørget for at hver bruger har Modify adgang til afdelingens folder)**
