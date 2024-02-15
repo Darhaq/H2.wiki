@@ -81,7 +81,7 @@ Install-ADDSDomainController -InstallDns -Credential (Get-Credential "CORP\Admin
 * **Implementeret DHCP**
 
 # Dag 4
-* ## **Opgaver**
+* ## **Opgaver:**
 * **Installeret 3 ekstra diske (SCSI - hver på 5 GB) i den virtuelle filserver jeg har installeret.** 
 * **Startet serveren og lavet et RAID 0, (via brug af Disk Management)** 
 * **Brudt RAID 0 og lavet et RAID 1 i stedet – tjekket forskellen i Disk Manageren** 
@@ -109,3 +109,34 @@ iv. Direktion/Stein Snyder
 * **Oprettet Global Security Grupper for hver afdeling**
 * **Oprettet Domain Local Security Grupper for hver afdeling, både Modify og Read**
 * **Tilknyttet brugerne til globale grupper og gjort den globale gruppe til Member of domain local gruppe ved at følge IGDLA (Sørget for at hver bruger har Modify adgang til afdelingens folder)**
+* **På den disk jeg har lavet som RAID 5: har jeg oprettet en folder kaldet Data, og sharet folderen. Under data folderen har jeg oprettet afdelingsfoldere:** 
+· Produktion 
+· Salg 
+· HR 
+· Direktion 
+
+* **Der skal kun være adgang til disse foldere for Domain Local gruppe af samme navn**
+* **Sørget for at hver bruger får adgang til Data share via et netværks drev X:**
+* **Hver bruger har fået en personlig folder tilknyttet som drev H:**
+<Br/>
+
+* **Oprettet en ny folder på Data share som hedder Fælles**
+* **Rettighederne til Fælles folder har jeg sat sådan at:**
+i. Alle brugere kan læse og skrive i alle filer 
+ii. Men de må kun slette de filer de selv har oprettet
+
+* **Oprettet en fil for hver bruger**
+* **Slået Access Based Enumeration til således at brugerne kun kan se de folder hvortil de har adgang**
+* **Kørt kommandoen icacls d:\data\fælles /t – for at få vist rettigheder på alle filer i fælles-folderen (skal køres fra Filserveren)**
+
+# Dag 5-6-7-8
+
+Jeg nåede ikke at blive færdige med disse dages opgaver
+
+# Dag 9
+
+Praktisk test
+
+# Dag 10
+
+Evaluering + Kahoot 
