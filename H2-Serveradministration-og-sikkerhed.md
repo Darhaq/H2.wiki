@@ -42,4 +42,18 @@ Create sysvol full c:\ifm
 Robocopy k: c:\ifm /copyall /s
 ```
 * **Derefter promotes denne server også til domainet og sørget for at den er medlem af adatum.com domain**
+<Br/>
+
+* **Lave en OU**
+* **Lave global grupper**
+* **Sætte forskellige users ind i deres respektive grupper**
+* **Delegate Kontrol**
+<Br/>
+
+* **Oprettelse af user templates**
+* **Folders og shares**
+* **Properties**
+* **Oprettelse af users og groups via Powershell**
+
+# Dag 3
 
