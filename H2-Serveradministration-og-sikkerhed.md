@@ -20,3 +20,4 @@
 * **tilføjede roles/features til mine to servere såsom Webserver role (IIS) og Windows server backup, Windows Authentication og konfigurede dem**
 * **Noget ala ligenende med Powershell commands**
  
+# Dag 2
