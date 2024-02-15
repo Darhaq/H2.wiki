@@ -21,3 +21,25 @@
 * **Noget ala ligenende med Powershell commands**
  
 # Dag 2
+
+* **LAB-øvelser:**
+* **Installere ADDS rolle i domain controller**
+* **Promote server til domain controller og konfigurationer herunder**
+* **Konfigurer en server som en global katalogserver**
+</br>
+
+* **Installation af en domænecontroller ved hjælp af IFM**
+* **Brug ntdsutil-værktøjet til at generere IFM**
+```
+Ntdsutil
+Activate instance ntds
+Ifm
+Create sysvol full c:\ifm
+```
+* **Tilføj AD DS-rollen til medlemsserveren (LON-SVR2)**
+* **Brugt IFM til at konfigurere en medlemsserver som en ny domænecontroller**
+```
+Robocopy k: c:\ifm /copyall /s
+```
+* **Derefter promotes denne server også til domainet og sørget for at den er medlem af adatum.com domain**
+
