@@ -79,5 +79,6 @@ Install-WindowsFeature AD-Domain-Services (ADDS installation)
 Install-ADDSDomainController -InstallDns -Credential (Get-Credential "CORP\Administrator") -DomainName "corp.contoso.com"(Promotion) 
 ```
 * **Når den har synkroniseret med den 1. domaincontroller, lukkes 1. domain controller ned og jeg logger på med min nye bruger på min client**
+* **Implementeret DHCP**
 
 # Dag 4
