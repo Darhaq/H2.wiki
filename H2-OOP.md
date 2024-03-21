@@ -58,3 +58,33 @@ class Program
 **Klasser (Apple, Banana, Orange):**
 
 **Public Access Modifier for Properties/klasser (Name og Price og de forskellige frugter):** Egenskaberne Name og Price er offentligt tilgængelige, hvilket betyder, at de kan læses og skrives af andre klasser. Dette giver eksterne klasser mulighed for at få adgang til og manipulere disse egenskaber, hvilket er hensigtsmæssigt i dette tilfælde, da vi ønsker at give adgang til oplysninger om frugten.
+
+# 13. Eleven kan oprette og implementere et selvudviklet interface.
+```csharp
+internal interface IFruit
+{
+    string Name { get; set; }
+    double Price { get; set; }
+    void SpeakName();
+}
+```
+
+```csharp
+public class Apple : IFruit
+{
+    public Apple(String n, double p)
+    {
+        Name = n;
+        Price = p;
+    }
+    public string Name { get; set; }
+    public double Price { get; set; }
+
+    public void SpeakName()
+    {
+        Console.WriteLine($"My name is: {Name}");
+    }
+}
+```
+
+# 14. Eleven kan benytte funktion pointer/callback.
