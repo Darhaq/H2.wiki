@@ -1,4 +1,4 @@
-## 11. Eleven kan skelne mellem override og overload af metoder.
+# 11. Eleven kan skelne mellem override og overload af metoder.
 ```csharp
 using System;
 
@@ -12,13 +12,13 @@ public class Animal
 
 public class Dog : Animal
 {
-    // Overriding the MakeSound method of the base class
+    // Overriding af MakeSound-metoden for basisklassen
     public override void MakeSound()
     {
         Console.WriteLine("Hunden gør.");
     }
 
-    // Overloading the MakeSound method with a different signature
+    // Overloading af MakeSound-metoden med en anden signatur
     public void MakeSound(string specificSound)
     {
         Console.WriteLine($"Hunden {specificSound}.");
@@ -34,7 +34,7 @@ class Program
 
         genericAnimal.MakeSound(); // Kalder MakeSound-metoden i Animal-klassen
         specificDog.MakeSound();   // Kalder den overridet MakeSound-metode i Dog-klassen
-        ((Dog)specificDog).MakeSound("knurre"); // Calls the overloaded MakeSound method of the Dog class
+        ((Dog)specificDog).MakeSound("knurre"); // Kalder den overloadet MakeSound-metode i Dog-klassen
 
         // Output:
         // Dyret giver en generisk lyd
@@ -43,3 +43,18 @@ class Program
     }
 }
 ```
+
+# 12. Eleven kan begrunde valget af "access modifiers"/virkefelter.
+![image](https://github.com/Darhaq/H2/assets/116630093/f36b5db7-9215-41fe-a5cc-39f8cfe3afb3)
+
+![image](https://github.com/Darhaq/H2/assets/116630093/39fb9840-d550-42da-9bb2-2d98141a17ab)
+
+**Interface (IFruit):**
+
+**Public Access Modifier:** Interfacet **'IFruit'** er offentligt tilgængeligt, hvilket betyder, at det kan bruges af andre klasser i og uden for din nuværende kodebase.
+
+Private Access Modifier for Fields (Name og Price): Felterne Name og Price i mine frugtklasser er markeret som private. Dette begrænser adgangen til disse felter kun inden for klassen selv.
+
+**Klasser (Apple, Banana, Orange):**
+
+Public Access Modifier for Properties/klasser (Name og Price og de forskellige frugter): Egenskaberne Name og Price er offentligt tilgængelige, hvilket betyder, at de kan læses og skrives af andre klasser. Dette giver eksterne klasser mulighed for at få adgang til og manipulere disse egenskaber, hvilket er hensigtsmæssigt i dette tilfælde, da vi ønsker at give adgang til oplysninger om frugten.
