@@ -53,8 +53,8 @@ class Program
 
 **Public Access Modifier:** Interfacet **'IFruit'** er offentligt tilgængeligt, hvilket betyder, at det kan bruges af andre klasser i og uden for din nuværende kodebase.
 
-Private Access Modifier for Fields (Name og Price): Felterne Name og Price i mine frugtklasser er markeret som private. Dette begrænser adgangen til disse felter kun inden for klassen selv.
+**Private Access Modifier for Fields (Name og Price):** Felterne Name og Price i mine frugtklasser er markeret som private. Dette begrænser adgangen til disse felter kun inden for klassen selv.
 
 **Klasser (Apple, Banana, Orange):**
 
-Public Access Modifier for Properties/klasser (Name og Price og de forskellige frugter): Egenskaberne Name og Price er offentligt tilgængelige, hvilket betyder, at de kan læses og skrives af andre klasser. Dette giver eksterne klasser mulighed for at få adgang til og manipulere disse egenskaber, hvilket er hensigtsmæssigt i dette tilfælde, da vi ønsker at give adgang til oplysninger om frugten.
+**Public Access Modifier for Properties/klasser (Name og Price og de forskellige frugter):** Egenskaberne Name og Price er offentligt tilgængelige, hvilket betyder, at de kan læses og skrives af andre klasser. Dette giver eksterne klasser mulighed for at få adgang til og manipulere disse egenskaber, hvilket er hensigtsmæssigt i dette tilfælde, da vi ønsker at give adgang til oplysninger om frugten.
