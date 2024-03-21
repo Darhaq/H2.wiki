@@ -88,3 +88,37 @@ public class Apple : IFruit
 ```
 
 # 14. Eleven kan benytte funktion pointer/callback.
+```csharp
+using System;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        // Kald af en metode, der tager en callback-funktion som parameter
+        ProcessData("Hello World", DisplayMessage);
+    }
+
+    // Metode der tager en callback-funktion som parameter
+    public static void ProcessData(string data, Action<string> callback)
+    {
+        // Gør noget med data
+        string processedData = data.ToUpper();
+
+        // Kald callback funktionen med det behandlede data
+        callback(processedData);
+    }
+
+    // Callback funktionen, som vil blive kaldt af ProcessData
+    public static void DisplayMessage(string message)
+    {
+        Console.WriteLine("The processed data is: " + message);
+    }
+}
+```
+
+I dette eksempel er **DisplayMessage**-metoden sendt som en callback til **ProcessData**-metoden, og **ProcessData**-metoden kalder derefter denne callback med det behandlede data. Når du kører dette program, vil du se outputtet:
+
+Output:
+
+**The processed data is: HELLO WORLD**
