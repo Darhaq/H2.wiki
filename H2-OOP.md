@@ -155,3 +155,74 @@ Jeg har oprettet en UserService, der håndterer brugerrelaterede operationer. De
 
 Jeg har afhængigheder mellem Razor-sider og tjenester som UserService og DbContext. Dette tillader Razor-siderne at bruge tjenesterne til at udføre operationer som login, oprettelse og visning af brugere.
 Der er en afhængighed mellem databaselaget (DbContext) og datamodeller som Person, City osv. Dette tillader DbContext at udføre CRUD-operationer på databasen ved hjælp af EF Core.
+
+# 18. Eleven kan udføre asynkron programmering med threads, herunder anvende forskellige thread klasser.
+
+```csharp
+using System.Threading.Tasks;
+
+public class UserService
+{
+    public async Task<bool> LoginUserAsync(string username, string password)
+    {
+        // Simulerer en asynkron loginoperation, f.eks. en databaseforespørgsel
+        await Task.Delay(1000); // Simulerer en forsinkelse på 1 sekund
+
+        // Simulerer en succesfuld login
+        return true;
+    }
+}
+
+public class LoginModel
+{
+    private readonly UserService _userService;
+
+    public LoginModel(UserService userService)
+    {
+        _userService = userService;
+    }
+
+    public async Task<bool> LoginAsync(string username, string password)
+    {
+        // Kalder den asynkrone loginmetode i UserService
+        return await _userService.LoginUserAsync(username, password);
+    }
+}
+```
+
+# 19. Eleven kan redegøre for grundlæggende problemstilling med Thread Safety og Atomic State.
+
+**Thread Safety:**
+
+* Thread Safety refererer til evnen af en softwarekomponent til at fungere korrekt, når den bruges af flere tråde samtidigt. Hvis en komponent er trådsikker, betyder det, at dens adfærd forbliver korrekt, selv når flere tråde samtidigt forsøger at bruge den.
+* Problemer med trådsikkerhed opstår normalt, når flere tråde forsøger at ændre delt tilstand på samme tid, hvilket kan føre til uforudsigelige resultater eller inkonsistente data.
+
+**Atomic State:**
+
+* Atomicitet refererer til udeleligheden af en operation, hvilket betyder at operationen udføres som en enkelt, udelelig enhed. Hvis en operation er atomisk, vil den enten blive udført fuldstændigt eller ikke overhovedet, uden at nogen tråde kan se den i en delvis udført tilstand.
+* I multitrådede miljøer er det vigtigt, at operationer, der ændrer delt tilstand, er atomiske for at undgå race conditions, hvor flere tråde forsøger at ændre den samme tilstand på samme tid.
+
+# 20. Eleven kan redegøre for mulighederne ved at anvende anonyme metoder og Lambda metoder.
+
+**Eksempel på anonymt metode:**
+
+```csharp
+// Definerer et anonymt metode
+EventHandler handler = delegate(object sender, EventArgs e)
+{
+    Console.WriteLine("Anonym metode blev kaldt.");
+};
+
+// Tilføjelse af anonymt metode til event handler
+button.Click += handler;
+```
+
+```csharp
+// Definerer et lambda-udtryk
+Action<string> greet = (name) => Console.WriteLine($"Hello, {name}!");
+
+// Brug af lambda-udtryk
+greet("John");
+```
+
+Både anonyme metoder og lambda-udtryk giver udviklere mulighed for at skrive mere fleksibel og udtryksfuld kode ved at tillade definerede funktioner på stedet, uden behov for at deklarere separate metoder. De er især nyttige i situationer, hvor funktioner bruges som parametre til metoder eller hvor der kræves en hurtig og midlertidig funktion.
