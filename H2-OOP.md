@@ -129,3 +129,29 @@ Følgende er min initiale UML klassediagram for min dating app der viser et over
 
 ![image](https://github.com/Darhaq/H2/assets/116630093/330b7764-ed9d-48e3-80a2-000576796227)
 
+# 16. Eleven kan designe en simpel domænemodel baseret på best practice.
+
+Det er næsten det samme som et UML klassediagram så hvis man kan udarbejde den ene så kan man designe det andet.
+
+# 17. Eleven kan redegøre for betydningen af løs kobling og afhængigheder mellem moduler.
+
+**Løs kobling:**
+
+Jeg har adskilt UI-komponenter som Razor-sider fra min forretningslogik og datalaget. For eksempel er mine Razor-sider (Create.razor, Delete.razor, osv.) adskilt fra mine services og datamodeller.
+
+![image](https://github.com/Darhaq/H2/assets/116630093/f31f2e90-f513-4aa9-861a-9cd40716de2f)
+
+Brugen af Dependency Injection (DI) i Razor-siderne, f.eks. @inject, gør det muligt at indsætte afhængigheder fra tjenester i komponenterne, hvilket løser koblingen mellem dem.
+
+![image](https://github.com/Darhaq/H2/assets/116630093/562d70e4-b944-4044-aaf4-cbc335351b5e)
+
+Jeg har oprettet en UserService, der håndterer brugerrelaterede operationer. Dette adskiller logikken for brugerhåndtering fra UI-laget, hvilket er et skridt i retning af løs kobling.
+
+![image](https://github.com/Darhaq/H2/assets/116630093/e7013dd9-1054-4c29-adc0-42b529ebdf51)
+
+![image](https://github.com/Darhaq/H2/assets/116630093/6bbe7ac1-e543-48db-9cb2-7091ab6eb2c6)
+
+**Afhængigheder mellem moduler:**
+
+Jeg har afhængigheder mellem Razor-sider og tjenester som UserService og DbContext. Dette tillader Razor-siderne at bruge tjenesterne til at udføre operationer som login, oprettelse og visning af brugere.
+Der er en afhængighed mellem databaselaget (DbContext) og datamodeller som Person, City osv. Dette tillader DbContext at udføre CRUD-operationer på databasen ved hjælp af EF Core.
