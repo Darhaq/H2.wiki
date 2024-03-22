@@ -122,3 +122,10 @@ I dette eksempel er **DisplayMessage**-metoden sendt som en callback til **Proce
 Output:
 
 **The processed data is: HELLO WORLD**
+
+# 15. Eleven kan udarbejde UML klassediagrammer.
+
+Følgende er min initiale UML klassediagram for min dating app der viser et oversigt af forskellige klasser samt et login og register model plus relation mellem de forskellige klasser:
+
+![image](https://github.com/Darhaq/H2/assets/116630093/330b7764-ed9d-48e3-80a2-000576796227)
+
