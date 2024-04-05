@@ -132,6 +132,23 @@ CREATE TABLE FilmSkuesp (
 ```
 
 ## Udtrækning
+```csharp
+ID,Titel,InstruktÃ¸r,Dato,Spilletid,GenreID
+1,Niceville,Tate Taylor,1999-09-15,140,1
+2,Svindel pÃ¥ hÃ¸jt plan,Brett Ratner,1998-08-15,115,2
+3,LÃ¸vernes konge,Disney,1997-07-12,89,3
+4,Venskab med fryns,Ivan Reitman,1996-06-05,110,2
+5,TÃ¸mmermÃ¦nd i Thailand,Tood Phillip,1992-04-26,120,2
+6,Fast and furious 5,Justin Lin,1990-03-24,130,4
+7,Red riding hood,Chatherine Hardwicke,1997-02-20,125,5
+8,Ritualet,Mikael HafstrÃ¸m,1994-05-06,108,6
+9,Yogi bear,Eric Brevig,1996-05-02,80,3
+10,The twilight saga,Bill Condon,1994-03-04,125,1
+11,Rejsen til jordens indre,Eric Brevig,1996-02-04,120,4
+```
+
+
+
 ```SQL
 -- 1. Udtræk af Titel og Instruktør på alle Film hvis Instruktør begynder med bogstavet 'B'
 SELECT Titel, Instruktør
