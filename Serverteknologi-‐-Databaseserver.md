@@ -146,8 +146,43 @@ ID,Titel,InstruktÃ¸r,Dato,Spilletid,GenreID
 10,The twilight saga,Bill Condon,1994-03-04,125,1
 11,Rejsen til jordens indre,Eric Brevig,1996-02-04,120,4
 ```
-
-
+```csharp
+FilmID,SkuespillerID
+1,1
+2,2
+3,3
+4,1
+5,5
+6,6
+7,7
+8,8
+9,9
+10,10
+11,11
+```
+```csharp
+ID,GenreNavn,Beskrivelse
+1,ROMANTIK,romantik
+2,KOMEDIE,komedie
+3,TEGNEFILM,tegnefilm
+4,ACTION,action
+5,FAMILIE,familie
+6,GYSER,gyser
+```
+```csharp
+ID,Navn,Portræt
+1,Bryce Howard,BH
+2,Ben Stiller,BS
+3,En løve,EL
+4,Bryce Howard,BH
+5,Bradly Cooper,BC
+6,Vin Diesel,VD
+7,Michael Hogan,MH
+8,Rutger Hauer,RH
+9,Yogi Bear,YB
+10,Kirsten Stewart,KS
+11,Anita Briem,AB
+```
 
 ```SQL
 -- 1. Udtræk af Titel og Instruktør på alle Film hvis Instruktør begynder med bogstavet 'B'
