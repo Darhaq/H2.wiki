@@ -203,5 +203,5 @@ WHERE Spilletid > 120;
 -- 4. Udtræk den/de Film, der har det ældste årstal i Dato.
 SELECT TOP 1 *
 FROM Film
-ORDER BY Dato ASC;
+ORDER BY Dato ASC; 
 ```
