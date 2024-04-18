@@ -93,6 +93,8 @@ QuitWithRollback:
 EndSave:
 GO
 ```
+Transactional log backup, differential backup, full backup
+
 
 ## Tabeller
 ```SQL
